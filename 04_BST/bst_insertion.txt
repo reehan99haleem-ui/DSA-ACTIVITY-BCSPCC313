@@ -1,0 +1,49 @@
+1. Problem Statement
+Write a C program to insert elements into a Binary Search Tree (BST) and display the resulting tree using inorder traversal. Duplicate values are ignored.
+
+2. Algorithm
+1. Start and initialize root = NULL.
+2. Read the number of nodes.
+3. Read each element and call insert(root, value).
+4. If the current subtree is NULL, allocate a new node, store the value, set its left and right pointers to NULL, and return it.
+5. If the value is smaller than the current node, recursively insert it into the left subtree.
+6. If the value is greater than the current node, recursively insert it into the right subtree.
+7. If the value is equal, make no change (duplicates are ignored).
+8. After all insertions, perform inorder traversal: traverse left subtree, print the node, then traverse right subtree.
+9. Stop.
+
+3. Sample Input
+5
+50 30 70 20 40
+
+4. Sample Output
+Enter number of nodes: 5
+Enter elements:
+BST after insertion (Inorder): 20 30 40 50 70
+
+5. Test Cases
+Test Case 1:
+Input: 50 30 70 20 40
+Output: Inorder: 20 30 40 50 70
+
+Test Case 2:
+Input: 10
+Output: Inorder: 10
+
+Test Case 3:
+Input: 5 3 8 2 4 7 9
+Output: Inorder: 2 3 4 5 7 8 9
+
+Test Case 4:
+Input: 10 5 15
+Output: Inorder: 5 10 15
+
+Test Case 5:
+Input: 4 4 4
+Output: Inorder: 4 (duplicate values are ignored)
+
+6. Time Complexity
+Insertion: O(h) per element; O(n log n) for n balanced-tree insertions on average and O(n^2) in the worst case. Inorder traversal: O(n).
+
+7. Space Complexity
+O(n) for the tree; recursive call stack is O(h), where h is the tree height.

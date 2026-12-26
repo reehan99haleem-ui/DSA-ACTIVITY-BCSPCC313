@@ -1,0 +1,58 @@
+1. Problem Statement
+Write a C program to perform Breadth First Search (BFS) traversal of an undirected graph represented using an adjacency matrix. The traversal starts from a user-specified vertex.
+
+2. Algorithm
+1. Start.
+2. Read the number of vertices n and number of edges e.
+3. Read each edge (u, v) and set graph[u][v] = 1 and graph[v][u] = 1.
+4. Read the starting vertex.
+5. Initialize front = 0 and rear = 0.
+6. Mark the starting vertex as visited and insert it into the queue.
+7. While the queue is not empty:
+   a. Remove the vertex at the front and print it.
+   b. Check all vertices from 0 to n-1.
+   c. For each adjacent unvisited vertex, mark it visited and enqueue it.
+8. Print a newline and stop.
+
+3. Sample Input
+5
+4
+0 1
+0 2
+1 3
+1 4
+0
+
+4. Sample Output
+Enter number of vertices: 5
+Enter number of edges: 4
+Enter edges:
+Enter starting vertex: 0
+BFS Traversal: 0 1 2 3 4
+
+5. Test Cases
+Test Case 1:
+Input: 3 vertices; edges (0,1), (1,2); start 0.
+Output: BFS Traversal: 0 1 2
+
+Test Case 2:
+Input: 4 vertices; edges (0,1), (0,2), (1,3); start 0.
+Output: BFS Traversal: 0 1 2 3
+
+Test Case 3:
+Input: 3 vertices; no edges; start 1.
+Output: BFS Traversal: 1
+
+Test Case 4:
+Input: 5 vertices; edges (0,1), (0,2), (1,3), (1,4); start 0.
+Output: BFS Traversal: 0 1 2 3 4
+
+Test Case 5:
+Input: 4 vertices; edges (0,1), (2,3); start 2.
+Output: BFS Traversal: 2 3 (only the component reachable from vertex 2 is visited)
+
+6. Time Complexity
+O(V^2) for this implementation because it scans an entire adjacency-matrix row for each visited vertex.
+
+7. Space Complexity
+O(V^2) for the adjacency matrix, plus O(V) for the visited array and queue.

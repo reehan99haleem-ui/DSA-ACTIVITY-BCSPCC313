@@ -1,0 +1,56 @@
+1. Problem Statement
+Write a C program to create a min leftist heap by inserting elements, delete the minimum element (root), and display the heap in preorder before and after deletion.
+
+2. Algorithm
+1. Start and initialize root = NULL.
+2. Read the number of elements n. If n is negative, display "Invalid number of elements!" and terminate.
+3. For each element, create a single-node leftist heap with npl = 0 and NULL children.
+4. Merge the current heap with the new single-node heap:
+   a. If either heap is NULL, return the other heap.
+   b. Ensure the heap with the smaller root value is the first heap.
+   c. Recursively merge the first heap's right subtree with the second heap.
+   d. If the left child's NPL is smaller than the right child's NPL, swap the children.
+   e. Update the root's NPL as NPL(right) + 1.
+5. Display the heap in preorder before deletion.
+6. If the heap is empty, display "Heap is empty!".
+7. Otherwise, display the root (minimum) value, merge its left and right subheaps to form the new root, and free the old root.
+8. Display the heap in preorder after deletion.
+9. Stop.
+
+3. Sample Input
+3
+10
+20
+30
+
+4. Sample Output
+Before deletion (Preorder): 10 20 30
+Deleted minimum element: 10
+After deletion (Preorder): 20 30
+
+5. Test Cases
+Test Case 1:
+Input: 10, 20, 30
+Output: Minimum 10 is deleted; remaining preorder: 20 30
+
+Test Case 2:
+Input: 5
+Output: Before: 5; deleted minimum: 5; after: empty
+
+Test Case 3:
+Input: 30, 10, 20
+Output: Minimum 10 is deleted.
+
+Test Case 4:
+Input: 7, 3, 9, 1
+Output: Deleted minimum element: 1
+
+Test Case 5:
+Input: n = 0
+Output: Heap is empty!; preorder before and after deletion contain no values.
+
+6. Time Complexity
+Leftist heap merge, insertion and delete-min are O(log n) under the leftist heap property. Preorder display is O(n).
+
+7. Space Complexity
+O(n) for the heap nodes; recursive merge and preorder calls use O(log n) and O(n) stack space respectively in the corresponding worst cases.

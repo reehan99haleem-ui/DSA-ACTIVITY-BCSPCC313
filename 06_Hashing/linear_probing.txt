@@ -1,0 +1,63 @@
+1. Problem Statement
+Write a C program to insert integer keys into a hash table of size 10 using linear probing for collision resolution. Empty positions are represented by -1.
+
+2. Algorithm
+1. Start.
+2. Initialize every hash table slot to -1.
+3. Read the number of elements n.
+4. If n is less than 0 or greater than SIZE (10), display "Invalid number of elements!" and terminate.
+5. For each key:
+   a. Read the key.
+   b. Compute the initial index as key % SIZE.
+   c. While the slot is occupied, move to the next slot using (index + 1) % SIZE.
+   d. Insert the key in the first empty slot.
+6. Display every table index and its stored value, or "Empty" if the slot is -1.
+7. Stop.
+
+3. Sample Input
+5
+10
+20
+30
+40
+50
+
+4. Sample Output
+Hash Table using Linear Probing:
+Index 0 : 10
+Index 1 : 20
+Index 2 : 30
+Index 3 : 40
+Index 4 : 50
+Index 5 : Empty
+Index 6 : Empty
+Index 7 : Empty
+Index 8 : Empty
+Index 9 : Empty
+
+5. Test Cases
+Test Case 1:
+Input: 10, 20, 30
+Output: Keys occupy indices 0, 1 and 2 respectively.
+
+Test Case 2:
+Input: 1, 2, 3
+Output: Keys occupy indices 1, 2 and 3 respectively.
+
+Test Case 3:
+Input: 5 keys: 10, 20, 30, 40, 50
+Output: Keys occupy indices 0 through 4 respectively.
+
+Test Case 4:
+Input: n = 11
+Output: Invalid number of elements!
+
+Test Case 5:
+Input: n = 0
+Output: The table is displayed with all 10 positions as Empty.
+
+6. Time Complexity
+Average insertion is O(1) when the table has a low load factor; worst-case insertion is O(SIZE) due to probing. Display is O(SIZE).
+
+7. Space Complexity
+O(SIZE), which is O(1) for the fixed table size of 10.

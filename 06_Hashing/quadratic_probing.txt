@@ -1,0 +1,62 @@
+1. Problem Statement
+Write a C program to insert integer keys into a hash table of size 10 using quadratic probing to resolve collisions. Empty positions are represented by -1.
+
+2. Algorithm
+1. Start.
+2. Initialize all hash table positions to -1.
+3. Read the number of elements n.
+4. If n is less than 0 or greater than SIZE (10), display "Invalid number of elements!" and terminate.
+5. For each key:
+   a. Read the key and compute index = key % SIZE.
+   b. For j from 0 to SIZE-1, compute newIndex = (index + j*j) % SIZE.
+   c. If hashTable[newIndex] is -1, insert the key there and stop probing for this key.
+   d. If no empty position is found after SIZE attempts, display "Cannot insert" followed by the key.
+6. Display all indices and their values, or "Empty".
+7. Stop.
+
+3. Sample Input
+4
+10
+20
+30
+40
+
+4. Sample Output
+Hash Table using Quadratic Probing:
+Index 0 : 10
+Index 1 : Empty
+Index 2 : 20
+Index 3 : Empty
+Index 4 : Empty
+Index 5 : Empty
+Index 6 : Empty
+Index 7 : Empty
+Index 8 : 30
+Index 9 : 40
+
+5. Test Cases
+Test Case 1:
+Input: 10, 20, 30
+Output: 10 at index 0, 20 at index 1, 30 at index 4.
+
+Test Case 2:
+Input: 1, 11, 21
+Output: 1 at index 1, 11 at index 2, 21 at index 5.
+
+Test Case 3:
+Input: 10, 20, 30, 40
+Output: 10 at index 0, 20 at index 1, 30 at index 4, 40 at index 9.
+
+Test Case 4:
+Input: n = 11
+Output: Invalid number of elements!
+
+Test Case 5:
+Input: n = 0
+Output: The table is displayed with all 10 positions as Empty.
+
+6. Time Complexity
+Each insertion may probe up to SIZE positions, so worst-case O(SIZE) per key. Display is O(SIZE).
+
+7. Space Complexity
+O(SIZE), which is O(1) for the fixed table size of 10.

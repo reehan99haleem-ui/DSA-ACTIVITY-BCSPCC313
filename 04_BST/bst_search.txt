@@ -1,0 +1,52 @@
+1. Problem Statement
+Write a C program to create a Binary Search Tree (BST) by inserting elements and search for a given key.
+
+2. Algorithm
+1. Start and initialize root = NULL.
+2. Read the number of nodes.
+3. Read each value and insert it into the BST.
+4. If the current subtree is NULL, create a node containing the value and set its child pointers to NULL.
+5. If the value is smaller than the current node, recursively insert it into the left subtree; if greater, insert it into the right subtree. Equal values are ignored.
+6. Read the key to be searched.
+7. In search(), if the current node is NULL, return 0 (not found).
+8. If the current node's data equals the key, return 1 (found).
+9. If the key is smaller, recursively search the left subtree; otherwise search the right subtree.
+10. Display whether the key was found.
+11. Stop.
+
+3. Sample Input
+5
+50 30 70 20 40
+40
+
+4. Sample Output
+Enter number of nodes: 5
+Enter elements:
+Enter element to search: 40 found in BST
+
+5. Test Cases
+Test Case 1:
+Input: BST values 50 30 70 20 40; search 40.
+Output: 40 found in BST
+
+Test Case 2:
+Input: BST values 50 30 70; search 25.
+Output: 25 not found in BST
+
+Test Case 3:
+Input: BST values 10; search 10.
+Output: 10 found in BST
+
+Test Case 4:
+Input: BST values 10 5 15; search 5.
+Output: 5 found in BST
+
+Test Case 5:
+Input: BST values 10 5 15; search 20.
+Output: 20 not found in BST
+
+6. Time Complexity
+Insertion and search: O(h) per operation, where h is the BST height. Average case for a reasonably balanced tree is O(log n); worst case is O(n).
+
+7. Space Complexity
+O(n) for the tree; recursive call stack is O(h).

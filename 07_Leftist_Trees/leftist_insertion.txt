@@ -1,0 +1,55 @@
+1. Problem Statement
+Write a C program to insert elements into a min leftist heap and display the resulting heap using preorder traversal.
+
+2. Algorithm
+1. Start and initialize root = NULL.
+2. Read the number of elements n. If n is negative, display "Invalid number of elements!" and terminate.
+3. For each element:
+   a. Read the value.
+   b. Allocate a new node, store the value, set npl = 0, and set left and right pointers to NULL.
+   c. Merge the current heap with the new one-node heap.
+4. In merge(h1, h2), if either heap is NULL, return the other heap.
+5. Ensure the heap with the smaller root value is h1 by swapping roots when necessary.
+6. Recursively merge h1's right subtree with h2.
+7. If NPL(left) is less than NPL(right), swap the left and right children.
+8. Set h1's NPL to NPL(right) + 1 and return h1.
+9. After all insertions, display the heap in preorder: print root, traverse left subtree, then right subtree.
+10. Stop.
+
+3. Sample Input
+5
+10
+20
+30
+40
+50
+
+4. Sample Output
+Leftist Heap (Preorder): 10 20 30 40 50
+
+5. Test Cases
+Test Case 1:
+Input: 10, 20, 30
+Output: Leftist heap preorder: 10 20 30
+
+Test Case 2:
+Input: 5
+Output: Leftist heap preorder: 5
+
+Test Case 3:
+Input: 30, 10, 20
+Output: Minimum element is at root (10); heap is displayed in preorder.
+
+Test Case 4:
+Input: 7, 3, 9, 1
+Output: Root/minimum element is 1.
+
+Test Case 5:
+Input: n = 0
+Output: Leftist Heap (Preorder): (no values are printed)
+
+6. Time Complexity
+Insertion uses a leftist heap merge and takes O(log n) under the leftist heap property. Building the heap by n insertions takes O(n log n). Preorder display takes O(n).
+
+7. Space Complexity
+O(n) for the heap nodes; merge recursion is O(log n) under the leftist heap property and preorder recursion is O(n) in the worst case.

@@ -1,0 +1,53 @@
+1. Problem Statement
+Write a C program to insert values into a threaded binary search tree and display its inorder traversal using the threads. The lthread and rthread flags indicate whether the corresponding pointer is a thread (1) or a child link (0).
+
+2. Algorithm
+1. Start.
+2. Initialize root = NULL.
+3. Read the number of nodes and then read each value.
+4. For each value, begin at the root and search for its insertion position using BST comparisons.
+5. If the value already exists, do not insert a duplicate.
+6. Allocate a new node and set both thread flags to 1.
+7. If the tree is empty, make the new node the root and set its left and right pointers to NULL.
+8. If the value is smaller than its parent, set the new node's left thread to the parent's previous left thread and its right thread to the parent. Link it as the parent's left child and set the parent's lthread to 0.
+9. Otherwise, set the new node's right thread to the parent's previous right thread and its left thread to the parent. Link it as the parent's right child and set the parent's rthread to 0.
+10. For inorder traversal, move to the leftmost node by following left child links (lthread == 0).
+11. Print the current node. If its right pointer is a thread, follow it to the inorder successor. Otherwise, move to the right child and then to that subtree's leftmost node.
+12. Repeat until the current pointer becomes NULL.
+13. Stop.
+
+3. Sample Input
+5
+20 10 30 5 15
+
+4. Sample Output
+Enter number of nodes: 5
+Enter tree elements:
+Inorder Traversal of Threaded Binary Tree: 5 10 15 20 30
+
+5. Test Cases
+Test Case 1:
+Input: 5 values: 20 10 30 5 15
+Output: Inorder traversal: 5 10 15 20 30
+
+Test Case 2:
+Input: 1 value: 25
+Output: Inorder traversal: 25
+
+Test Case 3:
+Input: 4 values: 40 20 60 10
+Output: Inorder traversal: 10 20 40 60
+
+Test Case 4:
+Input: 3 values: 10 5 15
+Output: Inorder traversal: 5 10 15
+
+Test Case 5:
+Input: 4 values: 20 10 30 10
+Output: Inorder traversal: 10 20 30 (duplicate 10 is ignored)
+
+6. Time Complexity
+Insertion: O(h) per value, where h is the tree height; O(n) in the worst case for a skewed tree. Inorder traversal: O(n).
+
+7. Space Complexity
+O(n) for the nodes; traversal uses O(1) auxiliary space because it follows threads without recursion.
